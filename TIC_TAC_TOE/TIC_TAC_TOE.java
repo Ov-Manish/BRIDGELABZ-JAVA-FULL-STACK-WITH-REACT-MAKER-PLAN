@@ -50,19 +50,15 @@ public class TIC_TAC_TOE {
         }
 
         // Diagonals
-
-        
-            if (board[0][0] == playerSymbol && board[1][1] == playerSymbol && board[2][2] == playerSymbol) {
+        if (board[0][0] == playerSymbol && board[1][1] == playerSymbol && board[2][2] == playerSymbol) {
                 return true;
             }
         
         // Secondary Diagonals
-        
-            if (board[0][2] == playerSymbol && board[1][1] == playerSymbol && board[2][0] == playerSymbol) {
+         if (board[0][2] == playerSymbol && board[1][1] == playerSymbol && board[2][0] == playerSymbol) {
                 return true;
             }
         
-
         return false;
 
 
