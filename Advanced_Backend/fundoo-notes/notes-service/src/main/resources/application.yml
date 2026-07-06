@@ -5,7 +5,7 @@ spring:
   application:
     name: notes-service
   datasource:
-    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3309}/fundoo_notes_db?createDatabaseIfNotExist=true
+    url: "jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3309}/fundoo_notes_db?createDatabaseIfNotExist=true&useSSL=true&trustServerCertificate=true"
     username: ${DB_USER:root}
     password: "${DB_PASSWORD:Manish[8699090628]}" # Put your exact MySQL password here if you have one
   jpa:
