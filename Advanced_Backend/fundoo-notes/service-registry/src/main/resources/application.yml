@@ -1,0 +1,11 @@
+server:
+  port: 8761
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    register-with-eureka: false # ? Registry shouldn't register with itself
+    fetch-registry: false       # ? Registry doesn't need to look up other services
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/

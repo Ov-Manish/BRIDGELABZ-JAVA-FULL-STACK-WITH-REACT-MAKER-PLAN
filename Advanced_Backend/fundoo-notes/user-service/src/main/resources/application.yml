@@ -1,0 +1,31 @@
+server:
+  port: 8083  # Standard microservice port for User management
+
+spring:
+  application:
+    name: user-service
+
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3309}/fundoo_user_db?createDatabaseIfNotExist=true
+    username: ${DB_USER:root}        # Change this if your MySQL username is different
+    password: "${DB_PASSWORD:Manish[8699090628]}"       # Change this to your actual MySQL database password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update    # Automatically creates/updates tables based on your Java entities
+    show-sql: true        # Shows SQL in logs to make debugging easier
+    properties:
+      hibernate:
+        format_sql: true
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+    hostname: localhost # Points to your active Eureka Registry
+
+jwt:
+  secret: "${JWT_SECRET:yourSuperSecretSecureUniqueAndIncrediblyLongKeyString1234567890!}"
