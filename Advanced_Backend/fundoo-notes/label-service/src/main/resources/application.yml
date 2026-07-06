@@ -6,7 +6,7 @@ spring:
     name: label-service
 
   datasource:
-    url: "jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3309}/fundoo_label_db?createDatabaseIfNotExist=true&useSSL=true&trustServerCertificate=true"
+    url: "jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3309}/fundoo_label_db?createDatabaseIfNotExist=true&sslMode=REQUIRED"
     username: ${DB_USER:root}        # Change if your MySQL username is different
     password: "${DB_PASSWORD:Manish[8699090628]}"        # Change to your actual MySQL password
     driver-class-name: com.mysql.cj.jdbc.Driver

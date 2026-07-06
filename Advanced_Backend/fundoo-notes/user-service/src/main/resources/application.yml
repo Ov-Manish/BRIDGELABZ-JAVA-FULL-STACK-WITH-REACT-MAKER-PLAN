@@ -6,7 +6,7 @@ spring:
     name: user-service
 
   datasource:
-    url: "jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3309}/fundoo_user_db?createDatabaseIfNotExist=true&useSSL=true&trustServerCertificate=true"
+    url: "jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3309}/fundoo_user_db?createDatabaseIfNotExist=true&sslMode=REQUIRED"
     username: ${DB_USER:root}        # Change this if your MySQL username is different
     password: "${DB_PASSWORD:Manish[8699090628]}"       # Change this to your actual MySQL database password
     driver-class-name: com.mysql.cj.jdbc.Driver
