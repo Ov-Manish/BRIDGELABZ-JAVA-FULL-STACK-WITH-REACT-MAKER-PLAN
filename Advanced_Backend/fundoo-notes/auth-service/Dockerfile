@@ -2,11 +2,12 @@
 FROM maven:3.8.5-openjdk-17-slim AS builder
 WORKDIR /build
 
-# Copy the entire project source
-COPY . .
+# Copy only the auth-service project folder
+COPY auth-service auth-service
 
-# Build the specific module and its dependencies
-RUN mvn -pl auth-service -am clean package -DskipTests
+# Build directly inside the auth-service directory
+WORKDIR /build/auth-service
+RUN mvn clean package -DskipTests
 
 # Stage 2: Create the runtime JRE image
 FROM eclipse-temurin:17-jdk-alpine

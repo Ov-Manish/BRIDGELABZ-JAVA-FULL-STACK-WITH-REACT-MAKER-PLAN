@@ -2,11 +2,12 @@
 FROM maven:3.8.5-openjdk-17-slim AS builder
 WORKDIR /build
 
-# Copy the entire project source
-COPY . .
+# Copy only the label-service project folder
+COPY label-service label-service
 
-# Build the specific module and its dependencies
-RUN mvn -pl label-service -am clean package -DskipTests
+# Build directly inside the label-service directory
+WORKDIR /build/label-service
+RUN mvn clean package -DskipTests
 
 # Stage 2: Create the runtime JRE image
 FROM eclipse-temurin:17-jdk-alpine

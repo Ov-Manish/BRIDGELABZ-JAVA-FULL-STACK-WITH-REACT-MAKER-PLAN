@@ -2,11 +2,12 @@
 FROM maven:3.8.5-openjdk-17-slim AS builder
 WORKDIR /build
 
-# Copy the entire project source
-COPY . .
+# Copy only the config-server project folder
+COPY config-server config-server
 
-# Build the specific module and its dependencies
-RUN mvn -pl config-server -am clean package -DskipTests
+# Build directly inside the config-server directory
+WORKDIR /build/config-server
+RUN mvn clean package -DskipTests
 
 # Stage 2: Create the runtime JRE image
 FROM eclipse-temurin:17-jdk-alpine
