@@ -22,10 +22,19 @@ public class UserController {
 //    GET CURRECT USER PROFILE DETAILS SAFELY
 
     @GetMapping("/profile")
-    public ResponseEntity<?> getUserProfile(@RequestHeader("Authorization") String tokenHeader){
+    public ResponseEntity<?> getUserProfile(
+            @RequestHeader(value = "Authorization", required = false) String tokenHeader,
+            jakarta.servlet.http.HttpServletRequest request) {
+
+        System.out.println("==== DEBUGGING HEADERS IN USER-SERVICE ====");
+        java.util.Collections.list(request.getHeaderNames()).forEach(headerName -> {
+            System.out.println("  " + headerName + " = " + request.getHeader(headerName));
+        });
+        System.out.println("=========================================");
+
         if (tokenHeader == null || !tokenHeader.startsWith("Bearer")){
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body("Token is Missing or Token in Invalid ");
+                    .body("Token is Missing or Token in Invalid. Received tokenHeader: " + tokenHeader);
         }
 
 //        Extracting the token
