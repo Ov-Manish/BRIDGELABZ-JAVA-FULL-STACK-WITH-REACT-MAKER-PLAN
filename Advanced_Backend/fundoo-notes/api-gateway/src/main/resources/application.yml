@@ -10,6 +10,8 @@ spring:
       port: ${REDIS_PORT:6379}
   cloud:
     gateway:
+      httpclient:
+        preserve-authorization-header: true
       routes:
         # Auth Service Routing
         - id: auth-service
