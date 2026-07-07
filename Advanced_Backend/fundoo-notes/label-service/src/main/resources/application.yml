@@ -24,9 +24,9 @@ eureka:
     service-url:
       defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
   instance:
-    prefer-ip-address: true
-    ip-address: 127.0.0.1
-    hostname: localhost
+    prefer-ip-address: false
+    hostname: ${RENDER_EXTERNAL_HOSTNAME:localhost}
+    non-secure-port: 80
 
 jwt:
   secret: "${JWT_SECRET:yourSuperSecretSecureUniqueAndIncrediblyLongKeyString1234567890!}"  # Must match your other services exactly!
