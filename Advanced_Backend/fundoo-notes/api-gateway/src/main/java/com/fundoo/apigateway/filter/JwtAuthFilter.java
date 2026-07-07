@@ -88,7 +88,10 @@ public class JwtAuthFilter implements GlobalFilter, Ordered {
                         if (Boolean.TRUE.equals(isBlacklisted)) {
                             return onError(exchange, "Token is blacklisted (Logged Out)", HttpStatus.UNAUTHORIZED);
                         }
-                        return chain.filter(exchange);
+                        ServerHttpRequest mutatedRequest = exchange.getRequest().mutate()
+                                .header(org.springframework.http.HttpHeaders.AUTHORIZATION, authHeader)
+                                .build();
+                        return chain.filter(exchange.mutate().request(mutatedRequest).build());
                     });
         } catch (Exception e) {
             return onError(exchange, "Authentication failed: " + e.getMessage(), HttpStatus.UNAUTHORIZED);
